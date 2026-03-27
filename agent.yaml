@@ -1,0 +1,39 @@
+# Agent manifest -- proposed spec for PAVE agent marketplace
+# This file describes a publishable, installable agent
+
+kind: agent
+name: cleanup
+version: 1.0.0
+description: "Reorganizes messy working directories into clean folder structures by client, purpose, and job type. Never deletes files."
+
+author:
+  name: cnrai
+  url: https://github.com/cnrai
+
+license: MIT
+homepage: https://github.com/cnrai/openpave-agent-cleanup
+repository: cnrai/openpave-agent-cleanup
+
+# Agent-specific config
+soul: SOUL.md
+sleep: 30s
+one_shot: true  # Agent completes its task and stops (vs. continuous monitoring)
+
+# What this agent needs to function
+permissions:
+  fs.read:
+    - "*"
+  fs.write:
+    - "*"
+  system:
+    - mkdir
+    - mv
+    - ls
+    - find
+
+keywords:
+  - cleanup
+  - organize
+  - files
+  - folders
+  - housekeeping
